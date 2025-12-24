@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elio Smoothies - Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --leaf-green: #2d5016;
+            --fresh-green: #4a7c3a;
+            --light-cream: #fdfbf7;
+            --warm-peach: #ffd4a3;
+            --berry-pink: #e8b4bc;
+            --ocean-blue: #a8c8dc;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--light-cream) 0%, #ffffff 100%);
+            color: var(--leaf-green);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(45, 80, 22, 0.08);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Decorative elements */
+        .menu-container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--warm-peach) 0%, transparent 70%);
+            opacity: 0.3;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .menu-container::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--fresh-green) 0%, transparent 70%);
+            opacity: 0.15;
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .header {
+            text-align: center;
+            padding: 3rem 2rem;
+            /* background: linear-gradient(135deg, var(--fresh-green) 0%, var(--leaf-green) 100%); */
+            background: linear-gradient(to bottom, var(--fresh-green) 20%, var(--leaf-green) 80%, #3e4343);
+            /* background: linear-gradient(to bottom, var(--fresh-green) 20%, var(--leaf-green) 80%, #273d3d 100%); */
+            color: white;
+            position: relative;
+            z-index: 1;
+            /* box-shadow: 0 3px 11px #ff85dd; */
+            /* box-shadow: 0 3px 11px #60c0ff; */
+            box-shadow: 0 3px 11px #f2a6dd;
+        }
+
+        .logo {
+            font-family:  'Playfair Display';
+            font-size: 4rem;
+            font-weight: 100;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: slideDown 0.8s ease-out;
+        }
+
+         .sub-logo {
+            font-family:  'Playfair Display';
+            font-size: 2rem;
+            display: flex;
+            justify-content: center;
+            /* font-weight: 100; */
+            /* margin-left: 1.5rem; */
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            opacity: 0.95;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.95; }
+        }
+
+        .leaf-icon {
+            display: inline-block;
+            font-size: 2.5rem;
+            /* margin: 1rem 0; */
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .menu-content {
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--leaf-green);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--fresh-green), transparent);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out backwards;
+        }
+
+        .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .menu-item:nth-child(2) { animation-delay: 0.2s; }
+        .menu-item:nth-child(3) { animation-delay: 0.3s; }
+        .menu-item:nth-child(4) { animation-delay: 0.4s; }
+        .menu-item:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--warm-peach), var(--berry-pink), var(--ocean-blue));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(45, 80, 22, 0.15);
+            border-color: var(--fresh-green);
+        }
+
+        .menu-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--leaf-green);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .item-price {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--fresh-green);
+        }
+
+        .item-description {
+            font-size: 0.95rem;
+            color: #5a5a5a;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .item-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .benefit-tag {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .benefit-protein { background: var(--warm-peach); color: var(--leaf-green); }
+        .benefit-energy { background: var(--ocean-blue); color: white; }
+        .benefit-detox { background: var(--fresh-green); color: white; }
+        .benefit-immune { background: var(--berry-pink); color: var(--leaf-green); }
+        .benefit-antioxidant { background: #d4a5a5; color: white; }
+
+        .footer {
+            background: var(--leaf-green);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .footer-note {
+            margin-top: 1rem;
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+
+        /* Size badges */
+        .sizes {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .size {
+            padding: 0.4rem 0.8rem;
+            background: #f0f0f0;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+
+            .sub-logo {
+                font-size: 1.2rem;
+                justify-content: flex-start;
+                align-items: center;
+            }            
+            
+            .tagline {
+                font-size: 1rem;
+                display: none;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <div class="header">
+            <div class="logo">Elio <span class="leaf-icon">🍃</span> Smoothies</div>
+            <span class="sub-logo"><img src="assests\Elios logo.png" alt="logo" /> Smoothies & Ice Cream Parlor</span>
+            
+            <div class="tagline">Healthy by Name, Delicious by Nature</div>
+        </div>
+
+        <div class="menu-content">
+            <div class="section-title">Signature Smoothies</div>
+            
+            <div class="menu-grid">
+                <!-- Smoothie 1 -->
+                <div class="menu-item">
+                    <div class="item-name">
+                        <span>Green Power</span>
+                        <span class="item-price">$8.50</span>
+                    </div>
+                    <div class="item-description">
+                        Spinach, kale, banana, mango, pineapple, coconut water
+                    </div>
+                    <div class="item-benefits">
+                        <span class="benefit-tag benefit-energy">ENERGY</span>
+                        <span class="benefit-tag benefit-detox">DETOX</span>
+                    </div>
+                    <div class="sizes">
+                        <span class="size">16oz</span>
+                        <span class="size">24oz +$2</span>
+                    </div>
+                </div>
+
+                <!-- Smoothie 2 -->
+                <div class="menu-item">
+                    <div class="item-name">
+                        <span>Berry Bliss</span>
+                        <span class="item-price">$8.00</span>
+                    </div>
+                    <div class="item-description">
+                        Strawberries, blueberries, raspberries, Greek yogurt, honey, almond milk
+                    </div>
+                    <div class="item-benefits">
+                        <span class="benefit-tag benefit-antioxidant">ANTIOXIDANT</span>
+                        <span class="benefit-tag benefit-protein">PROTEIN</span>
+                    </div>
+                    <div class="sizes">
+                        <span class="size">16oz</span>
+                        <span class="size">24oz +$2</span>
+                    </div>
+                </div>
+
+                <!-- Smoothie 3 -->
+                <div class="menu-item">
+                    <div class="item-name">
+                        <span>Tropical Paradise</span>
+                        <span class="item-price">$8.50</span>
+                    </div>
+                    <div class="item-description">
+                        Mango, pineapple, passion fruit, banana, coconut milk, chia seeds
+                    </div>
+                    <div class="item-benefits">
+                        <span class="benefit-tag benefit-immune">IMMUNE</span>
+                        <span class="benefit-tag benefit-energy">ENERGY</span>
+                    </div>
+                    <div class="sizes">
+                        <span class="size">16oz</span>
+                        <span class="size">24oz +$2</span>
+                    </div>
+                </div>
+
+                <!-- Smoothie 4 -->
+                <div class="menu-item">
+                    <div class="item-name">
+                        <span>Peanut Power</span>
+                        <span class="item-price">$9.00</span>
+                    </div>
+                    <div class="item-description">
+                        Peanut butter, banana, oats, dates, almond milk, vanilla protein
+                    </div>
+                    <div class="item-benefits">
+                        <span class="benefit-tag benefit-protein">PROTEIN</span>
+                        <span class="benefit-tag benefit-energy">ENERGY</span>
+                    </div>
+                    <div class="sizes">
+                        <span class="size">16oz</span>
+                        <span class="size">24oz +$2</span>
+                    </div>
+                </div>
+
+                <!-- Smoothie 5 -->
+                <div class="menu-item">
+                    <div class="item-name">
+                        <span>Dragon Fruit Dream</span>
+                        <span class="item-price">$9.50</span>
+                    </div>
+                    <div class="item-description">
+                        Dragon fruit, strawberry, banana, coconut water, lime, agave
+                    </div>
+                    <div class="item-benefits">
+                        <span class="benefit-tag benefit-antioxidant">ANTIOXIDANT</span>
+                        <span class="benefit-tag benefit-immune">IMMUNE</span>
+                    </div>
+                    <div class="sizes">
+                        <span class="size">16oz</span>
+                        <span class="size">24oz +$2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">Fresh Juices & Ice Cream</div>
+            
+            <div class="menu-grid">
+                <!-- Juice 1 -->
+                <div class="menu-item">
+                    <div class="item-name">
+                        <span>Orange Sunrise</span>
+                        <span class="item-price">$6.00</span>
+                    </div>
+                    <div class="item-description">
+                        Fresh-squeezed orange juice, turmeric, ginger
+                    </div>
+                    <div class="item-benefits">
+                        <span class="benefit-tag benefit-immune">IMMUNE</span>
+                        <span class="benefit-tag benefit-detox">DETOX</span>
+                    </div>
+                    <div class="sizes">
+                        <span class="size">12oz</span>
+                        <span class="size">16oz +$2</span>
+                    </div>
+                </div>
+
+                <!-- Juice 2 -->
+                <div class="menu-item">
+                    <div class="item-name">
+                        <span>Green Glow</span>
+                        <span class="item-price">$7.00</span>
+                    </div>
+                    <div class="item-description">
+                        Cucumber, celery, spinach, apple, lemon, mint
+                    </div>
+                    <div class="item-benefits">
+                        <span class="benefit-tag benefit-detox">DETOX</span>
+                        <span class="benefit-tag benefit-energy">ENERGY</span>
+                    </div>
+                    <div class="sizes">
+                        <span class="size">12oz</span>
+                        <span class="size">16oz +$2</span>
+                    </div>
+                </div>
+
+                <!-- Juice 3 -->
+                <div class="menu-item">
+                    <div class="item-name">
+                        <span>Beet Boost</span>
+                        <span class="item-price">$7.50</span>
+                    </div>
+                    <div class="item-description">
+                        Beet, carrot, apple, ginger, lemon
+                    </div>
+                    <div class="item-benefits">
+                        <span class="benefit-tag benefit-energy">ENERGY</span>
+                        <span class="benefit-tag benefit-antioxidant">ANTIOXIDANT</span>
+                    </div>
+                    <div class="sizes">
+                        <span class="size">12oz</span>
+                        <span class="size">16oz +$2</span>
+                    </div>
+                </div>
+
+                <!-- Ice Cream 1 -->
+                <div class="menu-item">
+                    <div class="item-name">
+                        <span>Soft Serve</span>
+                        <span class="item-price">$4.50</span>
+                    </div>
+                    <div class="item-description">
+                        Vanilla, chocolate, or twist. Made with premium dairy
+                    </div>
+                    <div class="item-benefits">
+                        <span class="benefit-tag benefit-protein">CALCIUM</span>
+                    </div>
+                    <div class="sizes">
+                        <span class="size">Cup</span>
+                        <span class="size">Cone +$0.50</span>
+                        <span class="size">Waffle Cone +$1</span>
+                    </div>
+                </div>
+
+                <!-- Ice Cream 2 -->
+                <div class="menu-item">
+                    <div class="item-name">
+                        <span>Premium Scoops</span>
+                        <span class="item-price">$5.50</span>
+                    </div>
+                    <div class="item-description">
+                        Rotating flavors: strawberry, mint chip, cookies & cream, salted caramel
+                    </div>
+                    <div class="item-benefits">
+                        <span class="benefit-tag benefit-immune">DELICIOUS</span>
+                    </div>
+                    <div class="sizes">
+                        <span class="size">1 Scoop</span>
+                        <span class="size">2 Scoops +$3</span>
+                        <span class="size">3 Scoops +$5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>✨ Add protein powder, chia seeds, or flax for +$1.50 ✨</div>
+            <div>🌱 All smoothies made with fresh, whole ingredients 🌱</div>
+            <div class="footer-note">*Vegan and dairy-free options available on request</div>
+        </div>
+    </div>
+</body>
+</html>
